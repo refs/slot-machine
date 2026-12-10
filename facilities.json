@@ -1,0 +1,19 @@
+[
+  {
+    "id": "terminal-hh",
+    "name": "Container Terminal (strict)",
+    "policies": [
+      { "kind": "pre_gate_check" },
+      { "kind": "late_arrival_tolerance", "params": { "minutes": "30" } },
+      { "kind": "notify_on_phase", "params": { "phases": "IN_PROCESS,COMPLETED", "channel": "sms" } }
+    ]
+  },
+  {
+    "id": "depot-br",
+    "name": "Empty Depot (relaxed)",
+    "policies": [
+      { "kind": "cancellation_cutoff", "params": { "minutes": "120" } },
+      { "kind": "notify_on_phase", "params": { "phases": "COMPLETED" } }
+    ]
+  }
+]
